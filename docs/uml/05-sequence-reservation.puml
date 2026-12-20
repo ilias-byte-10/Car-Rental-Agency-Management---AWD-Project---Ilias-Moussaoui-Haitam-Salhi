@@ -1,0 +1,36 @@
+@startuml sequence-reservation
+title Séquence — réserver un véhicule (détection de conflit dans le métier)
+skinparam shadowing false
+autonumber
+
+actor Client
+participant "ReservationAction\n(ma.uir.awd.web)" as Action
+participant "IReservationMetier\n(ma.uir.awd.metier)" as Metier
+participant "IVehiculeDao" as VDao
+participant "IReservationDao" as RDao
+database MySQL
+
+Client -> Action : POST reserver.action\n(vehiculeId, debut, fin, equipementIds)
+Action -> Action : validate()\n(champs obligatoires, debut < fin, debut >= aujourd'hui)
+Action -> Metier : reserver(clientId, vehiculeId, debut, fin, equipementIds)
+Metier -> VDao : findById(vehiculeId)
+VDao -> MySQL : SELECT (Hibernate)
+VDao --> Metier : vehicule
+alt vehicule.statut == EN_MAINTENANCE
+  Metier --> Action : throw VehiculeIndisponibleException
+else
+  Metier -> RDao : countConflits(vehiculeId, debut, fin)
+  RDao -> MySQL : HQL paramétré
+  RDao --> Metier : n
+  alt n > 0
+    Metier --> Action : throw ConflitReservationException
+    Action --> Client : INPUT : formulaire + addActionError()
+  else aucun conflit
+    Metier -> RDao : save(reservation CONFIRMEE)
+    RDao --> Metier : reservation
+    Metier --> Action : reservation
+    Action --> Client : SUCCESS : redirect mesReservations
+  end
+end
+
+@enduml

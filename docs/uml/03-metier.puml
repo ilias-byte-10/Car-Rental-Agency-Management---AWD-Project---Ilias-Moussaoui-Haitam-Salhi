@@ -1,0 +1,141 @@
+@startuml metier
+' Couche métier — package ma.uir.awd.metier (+ impl, + ml)
+title Diagramme de classes — couche métier (ma.uir.awd.metier)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "ma.uir.awd.metier" {
+  interface IAuthMetier {
+    + authentifier(email : String, mdp : String) : Utilisateur
+    + inscrire(c : Client, mdp : String) : Client
+  }
+  interface IUtilisateurMetier {
+    + lister() : List<Utilisateur>
+    + creer(u : Utilisateur, mdp : String) : Utilisateur
+    + modifier(u : Utilisateur) : Utilisateur
+    + supprimer(id : Long) : void
+    + activer(id : Long, actif : boolean) : void
+  }
+  interface ICategorieMetier {
+    + lister() : List<Categorie>
+    + enregistrer(c : Categorie) : Categorie
+    + supprimer(id : Long) : void
+  }
+  interface IEquipementMetier {
+    + lister() : List<Equipement>
+    + enregistrer(e : Equipement) : Equipement
+    + supprimer(id : Long) : void
+  }
+  interface IVehiculeMetier {
+    + enregistrer(v : Vehicule) : Vehicule
+    + supprimer(id : Long) : void
+    + trouver(id : Long) : Vehicule
+    + rechercher(c : CritereRecherche) : List<Vehicule>
+    + mettreEnMaintenance(id : Long, m : Maintenance) : void
+    + terminerMaintenance(id : Long) : void
+  }
+  interface IReservationMetier {
+    + reserver(clientId : Long, vehiculeId : Long, debut : LocalDate, fin : LocalDate, equipementIds : List<Long>) : Reservation
+    + estDisponible(vehiculeId : Long, debut : LocalDate, fin : LocalDate) : boolean
+    + annuler(reservationId : Long, clientId : Long) : void
+    + reservationsDe(clientId : Long) : List<Reservation>
+  }
+  interface ILocationMetier {
+    + demarrer(reservationId : Long, agentId : Long, km : int, carburant : int) : Location
+    + enregistrerRetour(locationId : Long, date : LocalDate, km : int, carburant : int) : Facture
+    + locationsDe(agentId : Long) : List<Location>
+    + enRetard() : List<Location>
+  }
+  interface IFacturationMetier {
+    + calculer(l : Location) : Facture
+  }
+  interface IStatistiqueMetier {
+    + caParMois(annee : int) : Map<Integer, BigDecimal>
+    + caParCategorie(annee : int) : Map<String, BigDecimal>
+  }
+  interface IParametreMetier {
+    + lire() : Parametres
+    + modifier(tauxTva : BigDecimal, tauxRetard : BigDecimal) : void
+  }
+  interface IRisqueRetardMetier {
+    + predire(r : Reservation) : PredictionRisque
+    + entrainer() : MetriquesModele
+    + dernieresMetriques() : MetriquesModele
+  }
+
+  class MetierException
+  class ConflitReservationException
+  class VehiculeIndisponibleException
+  class ValidationException
+  MetierException <|-- ConflitReservationException
+  MetierException <|-- VehiculeIndisponibleException
+  MetierException <|-- ValidationException
+}
+
+package "ma.uir.awd.metier.impl" {
+  class ReservationMetierImpl {
+    - reservationDao : IReservationDao
+    - vehiculeDao : IVehiculeDao
+    - equipementDao : IEquipementDao
+  }
+  class LocationMetierImpl {
+    - locationDao : ILocationDao
+    - reservationDao : IReservationDao
+    - vehiculeDao : IVehiculeDao
+    - facturation : IFacturationMetier
+  }
+  class FacturationMetierImpl {
+    - parametresDao : IParametresDao
+    - factureDao : IFactureDao
+  }
+  class RisqueRetardMetierImpl {
+    - locationDao : ILocationDao
+    - modeleDao : IModeleMLDao
+    - extracteur : ExtracteurFeatures
+    - modele : RandomForest
+  }
+  class AuthMetierImpl
+  class VehiculeMetierImpl
+  class StatistiqueMetierImpl
+}
+
+package "ma.uir.awd.metier.ml" {
+  class ExtracteurFeatures {
+    + extraire(l : Location, historique : List<Location>) : double[]
+    + extraire(r : Reservation) : double[]
+  }
+  class PredictionRisque {
+    - probabilite : double
+    - niveau : String
+  }
+  class MetriquesModele {
+    - f1Modele : double
+    - f1Baseline : double
+    - precision : double
+    - rappel : double
+    - nbTrain : int
+    - nbTest : int
+  }
+}
+
+IReservationMetier <|.. ReservationMetierImpl
+ILocationMetier <|.. LocationMetierImpl
+IFacturationMetier <|.. FacturationMetierImpl
+IRisqueRetardMetier <|.. RisqueRetardMetierImpl
+IAuthMetier <|.. AuthMetierImpl
+IVehiculeMetier <|.. VehiculeMetierImpl
+IStatistiqueMetier <|.. StatistiqueMetierImpl
+
+LocationMetierImpl ..> IFacturationMetier : utilise
+RisqueRetardMetierImpl ..> ExtracteurFeatures
+RisqueRetardMetierImpl ..> PredictionRisque : produit
+RisqueRetardMetierImpl ..> MetriquesModele : produit
+ReservationMetierImpl ..> ConflitReservationException : lève
+
+note bottom of IRisqueRetardMetier
+  Modèle Smile chargé une seule fois
+  (fichier .ser) ; entrainer() est
+  déclenché par l'administrateur.
+end note
+
+@enduml

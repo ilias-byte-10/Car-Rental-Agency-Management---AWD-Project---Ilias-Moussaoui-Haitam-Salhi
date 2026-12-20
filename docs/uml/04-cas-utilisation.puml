@@ -1,0 +1,52 @@
+@startuml cas-utilisation
+title Diagramme de cas d'utilisation — agence de location
+left to right direction
+skinparam shadowing false
+
+actor Client
+actor Agent
+actor Administrateur as Admin
+
+rectangle "Système : agence de location" {
+  usecase "Créer un compte" as UC1
+  usecase "Rechercher un véhicule" as UC2
+  usecase "Réserver (+ équipements)" as UC3
+  usecase "Consulter réservations et factures" as UC4
+
+  usecase "Démarrer une location (pick-up)" as UC5
+  usecase "Gérer flotte et maintenance" as UC6
+  usecase "Enregistrer un retour" as UC7
+  usecase "Consulter son historique" as UC8
+
+  usecase "Vérifier la disponibilité" as INC1
+  usecase "Prédire le risque de retard (ML)" as INC2
+  usecase "Calculer la facture" as INC3
+
+  usecase "Gérer comptes et catégories" as UC9
+  usecase "Paramétrer TVA et pénalités" as UC10
+  usecase "Consulter le tableau de bord (CA)" as UC11
+  usecase "Piloter le modèle ML (réentraîner, métriques)" as UC12
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+
+Agent --> UC5
+Agent --> UC6
+Agent --> UC7
+Agent --> UC8
+
+UC3 ..> INC1 : <<include>>
+UC5 ..> INC2 : <<include>>
+UC7 ..> INC3 : <<include>>
+
+UC9 <-- Admin
+UC10 <-- Admin
+UC11 <-- Admin
+UC12 <-- Admin
+
+note "Tous les cas exigent une session authentifiée\n(sauf Créer un compte et Rechercher)." as N1
+
+@enduml

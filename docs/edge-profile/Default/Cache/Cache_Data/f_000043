@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Locations en cours · Car Rental Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/car-rental/css/app.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-xl navbar-dark navbar-uir">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/car-rental/accueil">
+            <i class="bi bi-car-front-fill text-anis"></i> Car Rental <span class="text-anis">Agency</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/car-rental/agent/pickups">Pick-up</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/enCours">Locations en cours</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/flotte">Flotte</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/mesLocations">Mes locations</a></li>
+                    </ul>
+            <form class="d-flex align-items-center gap-2" method="post" action="/car-rental/deconnexion">
+                        
+
+<input type="hidden" name="csrf" value="GwiYQTeYSUlotcM7QXBSgTvooRyXF8JfJlMKGNrL-0c">
+<span class="navbar-text small text-white">
+                            <i class="bi bi-person-circle"></i> Yassine Benali<span class="badge bg-light text-dark ms-1">Agent</span>
+                        </span>
+                        <button class="btn btn-sm btn-outline-light" type="submit">Déconnexion</button>
+                    </form>
+                </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-car-front"></i> Locations en cours</h1>
+    <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> 6 en retard</span>
+</div>
+
+<div class="table-responsive card">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr><th>N°</th><th>Client</th><th>Véhicule</th><th>Départ</th><th>Retour prévu</th><th>Statut</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr class="ligne-retard">
+                        <td>1590</td>
+                        <td>Leila Skalli<div class="small text-muted">0659614537</div></td>
+                        <td>Volkswagen Passat<div class="small text-muted">88274-A-24</div></td>
+                        <td>15/12/2026</td>
+                        <td>16/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 5 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1590">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="ligne-retard">
+                        <td>1592</td>
+                        <td>Nabil Chraibi<div class="small text-muted">0614839938</div></td>
+                        <td>Toyota Corolla Hybride<div class="small text-muted">65710-B-1</div></td>
+                        <td>15/12/2026</td>
+                        <td>16/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 5 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1592">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="ligne-retard">
+                        <td>1580</td>
+                        <td>Adam Belkadi<div class="small text-muted">0625127737</div></td>
+                        <td>Renault Kangoo<div class="small text-muted">34273-H-40</div></td>
+                        <td>11/12/2026</td>
+                        <td>17/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 4 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1580">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="ligne-retard">
+                        <td>1595</td>
+                        <td>Hiba Haddad<div class="small text-muted">0614952187</div></td>
+                        <td>Renault Trafic<div class="small text-muted">57372-D-74</div></td>
+                        <td>15/12/2026</td>
+                        <td>17/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 4 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1595">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="ligne-retard">
+                        <td>1572</td>
+                        <td>Soufiane Rami<div class="small text-muted">0691150773</div></td>
+                        <td>Dacia Duster<div class="small text-muted">57392-E-69</div></td>
+                        <td>07/12/2026</td>
+                        <td>20/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 1 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1572">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="ligne-retard">
+                        <td>1605</td>
+                        <td>Nora Ziani<div class="small text-muted">0643238841</div></td>
+                        <td>Hyundai i10<div class="small text-muted">30024-H-2</div></td>
+                        <td>18/12/2026</td>
+                        <td>20/12/2026</td>
+                        <td>
+
+
+
+    
+        <span class="badge-statut badge-retard"><i class="bi bi-exclamation-octagon-fill"></i> EN RETARD · retard de 1 j</span>
+    
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1605">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1598</td>
+                        <td>Samira Bennani<div class="small text-muted">0688998354</div></td>
+                        <td>Toyota Land Cruiser<div class="small text-muted">22228-A-80</div></td>
+                        <td>17/12/2026</td>
+                        <td>21/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1598">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1600</td>
+                        <td>Zakaria El Fassi<div class="small text-muted">0663773316</div></td>
+                        <td>BMW Série 3<div class="small text-muted">44041-H-24</div></td>
+                        <td>18/12/2026</td>
+                        <td>21/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1600">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1602</td>
+                        <td>Asmae Belkadi<div class="small text-muted">0680871258</div></td>
+                        <td>Dacia Duster<div class="small text-muted">89845-B-46</div></td>
+                        <td>18/12/2026</td>
+                        <td>21/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1602">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1597</td>
+                        <td>Siham Cherkaoui<div class="small text-muted">0606660745</div></td>
+                        <td>Peugeot 308<div class="small text-muted">54981-H-5</div></td>
+                        <td>17/12/2026</td>
+                        <td>22/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1597">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1599</td>
+                        <td>Adam Benali<div class="small text-muted">0691266390</div></td>
+                        <td>Skoda Octavia<div class="small text-muted">69581-H-75</div></td>
+                        <td>18/12/2026</td>
+                        <td>22/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1599">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1604</td>
+                        <td>Nabil Berrada<div class="small text-muted">0697291884</div></td>
+                        <td>Fiat Ducato<div class="small text-muted">58573-D-58</div></td>
+                        <td>18/12/2026</td>
+                        <td>22/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1604">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1557</td>
+                        <td>Soufiane Skalli<div class="small text-muted">0695229213</div></td>
+                        <td>Peugeot 3008<div class="small text-muted">54045-W-37</div></td>
+                        <td>02/12/2026</td>
+                        <td>23/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1557">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1594</td>
+                        <td>Leila Sqalli<div class="small text-muted">0628988702</div></td>
+                        <td>Skoda Octavia<div class="small text-muted">16974-B-38</div></td>
+                        <td>15/12/2026</td>
+                        <td>23/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1594">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1593</td>
+                        <td>Mehdi Chraibi<div class="small text-muted">0625136862</div></td>
+                        <td>Renault Mégane<div class="small text-muted">60584-B-22</div></td>
+                        <td>15/12/2026</td>
+                        <td>24/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1593">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1601</td>
+                        <td>Karim El Amrani<div class="small text-muted">0603103925</div></td>
+                        <td>Kia Sportage<div class="small text-muted">27590-H-51</div></td>
+                        <td>18/12/2026</td>
+                        <td>24/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1601">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1603</td>
+                        <td>Ilyas Saidi<div class="small text-muted">0622303416</div></td>
+                        <td>Hyundai Tucson<div class="small text-muted">24265-W-65</div></td>
+                        <td>18/12/2026</td>
+                        <td>24/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1603">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1606</td>
+                        <td>Zakaria Kettani<div class="small text-muted">0694589926</div></td>
+                        <td>Peugeot Partner<div class="small text-muted">98518-B-50</div></td>
+                        <td>19/12/2026</td>
+                        <td>24/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1606">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1607</td>
+                        <td>Siham Skalli<div class="small text-muted">0684534921</div></td>
+                        <td>Seat Leon<div class="small text-muted">38004-H-72</div></td>
+                        <td>19/12/2026</td>
+                        <td>26/12/2026</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1607">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                <tr class="">
+                        <td>1608</td>
+                        <td>Amine Sqalli<div class="small text-muted">0696401224</div></td>
+                        <td>Hyundai Tucson<div class="small text-muted">96796-B-29</div></td>
+                        <td>19/12/2026</td>
+                        <td>01/01/2027</td>
+                        <td>
+
+
+
+    
+    
+        <span class="badge-statut statut-LOUE">En cours</span>
+    
+    
+    
+
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/retour?locationId=1608">Enregistrer le retour</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+<footer class="pied-uir py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between small">
+        <span>Car Rental Agency Management · Projet Advanced Web Development (JEE) · UIR 2026–2027</span>
+        <span>Struts 2 · Hibernate · MySQL · Smile · Photos : Wikimedia Commons (licences CC)</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/car-rental/js/app.js"></script>
+</body>
+</html>

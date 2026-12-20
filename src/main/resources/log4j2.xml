@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level %c{1} - %msg%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="ma.uir.awd" level="info"/>
+        <Logger name="org.apache.struts2" level="info"/>
+        <Logger name="org.hibernate" level="warn"/>
+        <!-- create-drop des tests : le DROP initial de tables absentes n'est pas une erreur -->
+        <Logger name="org.hibernate.tool.schema.internal.ExceptionHandlerLoggedImpl" level="error"/>
+        <Root level="warn">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>

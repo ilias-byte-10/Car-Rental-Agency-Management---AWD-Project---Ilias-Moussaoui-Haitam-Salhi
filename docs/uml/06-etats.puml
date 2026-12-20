@@ -1,0 +1,29 @@
+@startuml etats-vehicule
+title États — Vehicule.statut
+skinparam shadowing false
+[*] --> DISPONIBLE
+DISPONIBLE --> LOUE : pick-up (automatique)
+LOUE --> DISPONIBLE : retour (automatique)
+DISPONIBLE --> EN_MAINTENANCE : mise en maintenance (manuel)
+EN_MAINTENANCE --> DISPONIBLE : fin de maintenance (manuel)
+note right of EN_MAINTENANCE : non réservable
+@enduml
+
+@startuml etats-reservation-location
+title États — Reservation puis Location
+skinparam shadowing false
+state Reservation {
+  [*] --> CONFIRMEE : réserver (aucun conflit)
+  CONFIRMEE --> ANNULEE : annulation (client)
+  CONFIRMEE --> CONVERTIE : pick-up (agent)
+}
+state Location {
+  [*] --> EN_COURS
+  EN_COURS --> TERMINEE : retour → Facture
+}
+CONVERTIE --> Location : crée la location
+note bottom of Location
+  « En retard » = EN_COURS et aujourd'hui > dateRetourPrevue
+  (calculé, surligné en rouge dans l'interface)
+end note
+@enduml

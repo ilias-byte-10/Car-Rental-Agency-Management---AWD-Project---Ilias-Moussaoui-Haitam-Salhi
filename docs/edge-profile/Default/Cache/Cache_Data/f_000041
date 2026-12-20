@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pick-up · Car Rental Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/car-rental/css/app.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-xl navbar-dark navbar-uir">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/car-rental/accueil">
+            <i class="bi bi-car-front-fill text-anis"></i> Car Rental <span class="text-anis">Agency</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/car-rental/agent/pickups">Pick-up</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/enCours">Locations en cours</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/flotte">Flotte</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/car-rental/agent/mesLocations">Mes locations</a></li>
+                    </ul>
+            <form class="d-flex align-items-center gap-2" method="post" action="/car-rental/deconnexion">
+                        
+
+<input type="hidden" name="csrf" value="GwiYQTeYSUlotcM7QXBSgTvooRyXF8JfJlMKGNrL-0c">
+<span class="navbar-text small text-white">
+                            <i class="bi bi-person-circle"></i> Yassine Benali<span class="badge bg-light text-dark ms-1">Agent</span>
+                        </span>
+                        <button class="btn btn-sm btn-outline-light" type="submit">Déconnexion</button>
+                    </form>
+                </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-key"></i> Pick-up : réservations à convertir</h1>
+    <a class="btn btn-outline-danger" href="/car-rental/agent/enCours">
+        <i class="bi bi-exclamation-octagon"></i> Locations en retard : 6</a>
+</div>
+
+<h2 class="h5 mt-4">À démarrer aujourd'hui <span class="badge bg-secondary">8</span></h2>
+<div class="table-responsive card mb-4">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr><th>N°</th><th>Client</th><th>Véhicule</th><th>Période</th><th>Statut véhicule</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                        <td>1701</td>
+                        <td>Kawtar El Amrani</td>
+                        <td>Peugeot 308<div class="small text-muted">64360-H-58</div></td>
+                        <td>20/12/2026 → 26/12/2026<div class="small texte-retard">départ prévu dépassé</div></td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1701">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1702</td>
+                        <td>Samira Rami</td>
+                        <td>Volkswagen Golf 8<div class="small text-muted">22138-E-74</div></td>
+                        <td>20/12/2026 → 24/12/2026<div class="small texte-retard">départ prévu dépassé</div></td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1702">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1703</td>
+                        <td>Houda Bennani</td>
+                        <td>Kia Picanto<div class="small text-muted">16015-B-25</div></td>
+                        <td>21/12/2026 → 22/12/2026</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1703">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1704</td>
+                        <td>Sara Benjelloun</td>
+                        <td>Volkswagen Golf 8<div class="small text-muted">45052-W-68</div></td>
+                        <td>21/12/2026 → 27/12/2026</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1704">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1705</td>
+                        <td>Siham Saidi</td>
+                        <td>Peugeot 208<div class="small text-muted">19658-D-17</div></td>
+                        <td>21/12/2026 → 23/12/2026</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1705">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1706</td>
+                        <td>Nabil Berrada</td>
+                        <td>Toyota RAV4 Hybride<div class="small text-muted">80098-D-44</div></td>
+                        <td>21/12/2026 → 23/12/2026</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1706">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1707</td>
+                        <td>Nadia Berrada</td>
+                        <td>Peugeot 208<div class="small text-muted">33136-B-62</div></td>
+                        <td>21/12/2026 → 05/01/2027</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1707">Démarrer</a>
+                        </td>
+                    </tr>
+                <tr>
+                        <td>1708</td>
+                        <td>Ayoub Amrani</td>
+                        <td>Toyota Yaris Hybride<div class="small text-muted">20139-B-47</div></td>
+                        <td>21/12/2026 → 02/01/2027</td>
+                        <td>
+
+
+
+<span class="badge-statut statut-DISPONIBLE">DISPONIBLE</span>
+</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-uir" href="/car-rental/agent/pickup?reservationId=1708">Démarrer</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    <h2 class="h5">Prochains départs <span class="badge bg-secondary">42</span></h2>
+<div class="table-responsive card">
+    <table class="table table-sm align-middle mb-0">
+        <thead class="table-light">
+        <tr><th>N°</th><th>Client</th><th>Véhicule</th><th>Départ</th><th>Retour</th></tr>
+        </thead>
+        <tbody>
+        <tr>
+                <td>1709</td>
+                <td>Sara Bouzidi</td>
+                <td>Renault Clio 5</td>
+                <td>22/12/2026</td>
+                <td>26/12/2026</td>
+            </tr>
+        <tr>
+                <td>1710</td>
+                <td>Adam Ziani</td>
+                <td>Renault Clio 5</td>
+                <td>22/12/2026</td>
+                <td>25/12/2026</td>
+            </tr>
+        <tr>
+                <td>1711</td>
+                <td>Ayoub Sqalli</td>
+                <td>Peugeot 508</td>
+                <td>22/12/2026</td>
+                <td>24/12/2026</td>
+            </tr>
+        <tr>
+                <td>1712</td>
+                <td>Said Berrada</td>
+                <td>BMW Série 3</td>
+                <td>22/12/2026</td>
+                <td>28/12/2026</td>
+            </tr>
+        <tr>
+                <td>1713</td>
+                <td>Nabil Ouazzani</td>
+                <td>Tesla Model 3</td>
+                <td>22/12/2026</td>
+                <td>24/12/2026</td>
+            </tr>
+        <tr>
+                <td>1714</td>
+                <td>Sara Chraibi</td>
+                <td>Renault Trafic</td>
+                <td>23/12/2026</td>
+                <td>06/01/2027</td>
+            </tr>
+        <tr>
+                <td>1715</td>
+                <td>Meryem Naciri</td>
+                <td>Renault Kangoo</td>
+                <td>24/12/2026</td>
+                <td>27/12/2026</td>
+            </tr>
+        <tr>
+                <td>1716</td>
+                <td>Chaimae Idrissi</td>
+                <td>Peugeot Partner</td>
+                <td>25/12/2026</td>
+                <td>28/12/2026</td>
+            </tr>
+        <tr>
+                <td>1717</td>
+                <td>Yasmine Chraibi</td>
+                <td>Peugeot 308</td>
+                <td>25/12/2026</td>
+                <td>29/12/2026</td>
+            </tr>
+        <tr>
+                <td>1718</td>
+                <td>Zakaria Kettani</td>
+                <td>Toyota Land Cruiser</td>
+                <td>25/12/2026</td>
+                <td>28/12/2026</td>
+            </tr>
+        <tr>
+                <td>1719</td>
+                <td>Mohamed Sqalli</td>
+                <td>Peugeot 3008</td>
+                <td>26/12/2026</td>
+                <td>01/01/2027</td>
+            </tr>
+        <tr>
+                <td>1720</td>
+                <td>Leila Lamrani</td>
+                <td>Hyundai i10</td>
+                <td>26/12/2026</td>
+                <td>29/12/2026</td>
+            </tr>
+        <tr>
+                <td>1721</td>
+                <td>Imane Bennani</td>
+                <td>Dacia Sandero</td>
+                <td>26/12/2026</td>
+                <td>02/01/2027</td>
+            </tr>
+        <tr>
+                <td>1722</td>
+                <td>Mehdi Rami</td>
+                <td>Peugeot 208</td>
+                <td>26/12/2026</td>
+                <td>31/12/2026</td>
+            </tr>
+        <tr>
+                <td>1723</td>
+                <td>Ahmed Lamrani</td>
+                <td>Tesla Model 3</td>
+                <td>27/12/2026</td>
+                <td>29/12/2026</td>
+            </tr>
+        <tr>
+                <td>1724</td>
+                <td>Hajar Skalli</td>
+                <td>Peugeot 308</td>
+                <td>27/12/2026</td>
+                <td>30/12/2026</td>
+            </tr>
+        <tr>
+                <td>1725</td>
+                <td>Ayoub Belkadi</td>
+                <td>Renault Mégane</td>
+                <td>27/12/2026</td>
+                <td>30/12/2026</td>
+            </tr>
+        <tr>
+                <td>1726</td>
+                <td>Salma Ziani</td>
+                <td>Dacia Duster</td>
+                <td>27/12/2026</td>
+                <td>08/01/2027</td>
+            </tr>
+        <tr>
+                <td>1727</td>
+                <td>Khadija Alaoui</td>
+                <td>Toyota Corolla Hybride</td>
+                <td>28/12/2026</td>
+                <td>29/12/2026</td>
+            </tr>
+        <tr>
+                <td>1728</td>
+                <td>Samira Rami</td>
+                <td>Renault Kangoo</td>
+                <td>28/12/2026</td>
+                <td>30/12/2026</td>
+            </tr>
+        <tr>
+                <td>1729</td>
+                <td>Fatima Zahra El Fassi</td>
+                <td>Fiat Ducato</td>
+                <td>29/12/2026</td>
+                <td>01/01/2027</td>
+            </tr>
+        <tr>
+                <td>1730</td>
+                <td>Amine Belkadi</td>
+                <td>Peugeot Partner</td>
+                <td>29/12/2026</td>
+                <td>04/01/2027</td>
+            </tr>
+        <tr>
+                <td>1731</td>
+                <td>Amine Benjelloun</td>
+                <td>Toyota RAV4 Hybride</td>
+                <td>31/12/2026</td>
+                <td>01/01/2027</td>
+            </tr>
+        <tr>
+                <td>1732</td>
+                <td>Ahmed Haddad</td>
+                <td>Peugeot 308</td>
+                <td>01/01/2027</td>
+                <td>20/01/2027</td>
+            </tr>
+        <tr>
+                <td>1733</td>
+                <td>Khadija Alaoui</td>
+                <td>Fiat Ducato</td>
+                <td>02/01/2027</td>
+                <td>06/01/2027</td>
+            </tr>
+        <tr>
+                <td>1734</td>
+                <td>Leila Haddad</td>
+                <td>Kia Picanto</td>
+                <td>02/01/2027</td>
+                <td>04/01/2027</td>
+            </tr>
+        <tr>
+                <td>1735</td>
+                <td>Mehdi Amrani</td>
+                <td>Tesla Model 3</td>
+                <td>02/01/2027</td>
+                <td>13/01/2027</td>
+            </tr>
+        <tr>
+                <td>1736</td>
+                <td>Hamza Haddad</td>
+                <td>Volkswagen Golf 8</td>
+                <td>03/01/2027</td>
+                <td>05/01/2027</td>
+            </tr>
+        <tr>
+                <td>1737</td>
+                <td>Oumaima Rami</td>
+                <td>Kia Picanto</td>
+                <td>05/01/2027</td>
+                <td>08/01/2027</td>
+            </tr>
+        <tr>
+                <td>1738</td>
+                <td>Samira Saidi</td>
+                <td>Renault Trafic</td>
+                <td>07/01/2027</td>
+                <td>12/01/2027</td>
+            </tr>
+        <tr>
+                <td>1739</td>
+                <td>Nabil Lamrani</td>
+                <td>Dacia Sandero</td>
+                <td>07/01/2027</td>
+                <td>24/01/2027</td>
+            </tr>
+        <tr>
+                <td>1740</td>
+                <td>Ghita Cherkaoui</td>
+                <td>Renault Kangoo</td>
+                <td>08/01/2027</td>
+                <td>13/01/2027</td>
+            </tr>
+        <tr>
+                <td>1741</td>
+                <td>Mehdi Amrani</td>
+                <td>Peugeot Partner</td>
+                <td>11/01/2027</td>
+                <td>21/01/2027</td>
+            </tr>
+        <tr>
+                <td>1742</td>
+                <td>Hiba Cherkaoui</td>
+                <td>Toyota Corolla Hybride</td>
+                <td>11/01/2027</td>
+                <td>14/01/2027</td>
+            </tr>
+        <tr>
+                <td>1743</td>
+                <td>Kawtar Bouzidi</td>
+                <td>Hyundai i10</td>
+                <td>12/01/2027</td>
+                <td>19/01/2027</td>
+            </tr>
+        <tr>
+                <td>1744</td>
+                <td>Amine Sqalli</td>
+                <td>Hyundai Tucson</td>
+                <td>12/01/2027</td>
+                <td>15/01/2027</td>
+            </tr>
+        <tr>
+                <td>1745</td>
+                <td>Siham Zerouali</td>
+                <td>Renault Trafic</td>
+                <td>14/01/2027</td>
+                <td>20/01/2027</td>
+            </tr>
+        <tr>
+                <td>1746</td>
+                <td>Reda Chraibi</td>
+                <td>Hyundai Tucson</td>
+                <td>16/01/2027</td>
+                <td>22/01/2027</td>
+            </tr>
+        <tr>
+                <td>1747</td>
+                <td>Leila Skalli</td>
+                <td>Peugeot 308</td>
+                <td>16/01/2027</td>
+                <td>30/01/2027</td>
+            </tr>
+        <tr>
+                <td>1748</td>
+                <td>Adam Tahiri</td>
+                <td>Skoda Octavia</td>
+                <td>18/01/2027</td>
+                <td>19/01/2027</td>
+            </tr>
+        <tr>
+                <td>1749</td>
+                <td>Khalid Belkadi</td>
+                <td>Toyota Yaris Hybride</td>
+                <td>19/01/2027</td>
+                <td>22/01/2027</td>
+            </tr>
+        <tr>
+                <td>1751</td>
+                <td>Leila Haddad</td>
+                <td>Renault Clio 5</td>
+                <td>19/01/2027</td>
+                <td>24/01/2027</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</main>
+
+<footer class="pied-uir py-3 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between small">
+        <span>Car Rental Agency Management · Projet Advanced Web Development (JEE) · UIR 2026–2027</span>
+        <span>Struts 2 · Hibernate · MySQL · Smile · Photos : Wikimedia Commons (licences CC)</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/car-rental/js/app.js"></script>
+</body>
+</html>

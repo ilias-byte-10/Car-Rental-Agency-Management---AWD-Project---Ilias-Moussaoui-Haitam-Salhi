@@ -1,0 +1,184 @@
+@startuml entites
+' Car Rental Agency Management — diagramme de classes des entités
+' Package ma.uir.awd.model — à ouvrir dans IntelliJ avec le plugin "PlantUML Integration"
+title Diagramme de classes — entités (ma.uir.awd.model)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+hide empty methods
+
+package "ma.uir.awd.model" {
+
+  abstract class Utilisateur <<Entity>> {
+    - id : Long
+    - nom : String
+    - prenom : String
+    - email : String {unique}
+    - motDePasseHash : String
+    - role : Role
+    - actif : boolean
+    - creeLe : LocalDateTime
+  }
+
+  class Client <<Entity>> {
+    - telephone : String
+    - adresse : String
+    - numeroPermis : String
+    - dateNaissance : LocalDate
+  }
+
+  class Agent <<Entity>> {
+    - matricule : String
+  }
+
+  class Administrateur <<Entity>>
+
+  class Categorie <<Entity>> {
+    - id : Long
+    - libelle : String {unique}
+    - description : String
+  }
+
+  class Vehicule <<Entity>> {
+    - id : Long
+    - marque : String
+    - modele : String
+    - immatriculation : String {unique}
+    - carburant : Carburant
+    - boite : BoiteVitesse
+    - nbPlaces : int
+    - tarifJournalier : BigDecimal
+    - kilometrage : int
+    - photo : String
+    - statut : StatutVehicule
+  }
+
+  class Maintenance <<Entity>> {
+    - id : Long
+    - dateDebut : LocalDate
+    - dateFin : LocalDate [0..1]
+    - type : String
+    - cout : BigDecimal
+    - kilometrage : int
+    - description : String
+  }
+
+  class Equipement <<Entity>> {
+    - id : Long
+    - libelle : String
+    - prixJournalier : BigDecimal
+  }
+
+  class Reservation <<Entity>> {
+    - id : Long
+    - dateDebut : LocalDate
+    - dateFin : LocalDate
+    - dateCreation : LocalDateTime
+    - statut : StatutReservation
+  }
+
+  class Location <<Entity>> {
+    - id : Long
+    - dateDepart : LocalDate
+    - dateRetourPrevue : LocalDate
+    - dateRetourReelle : LocalDate [0..1]
+    - kmDepart : int
+    - kmRetour : Integer [0..1]
+    - carburantDepart : int
+    - carburantRetour : Integer [0..1]
+    - statut : StatutLocation
+  }
+
+  class Facture <<Entity>> {
+    - id : Long
+    - numero : String {unique}
+    - dateEmission : LocalDate
+    - nbJours : int
+    - joursRetard : int
+    - montantLocation : BigDecimal
+    - montantOptions : BigDecimal
+    - penalites : BigDecimal
+    - montantHT : BigDecimal
+    - tauxTva : BigDecimal
+    - montantTva : BigDecimal
+    - montantTTC : BigDecimal
+  }
+
+  class Parametres <<Entity>> {
+    - id : Long
+    - tauxTva : BigDecimal
+    - tauxRetard : BigDecimal
+  }
+
+  class ModeleML <<Entity>> {
+    - id : Long
+    - tache : String
+    - algorithme : String
+    - entraineLe : LocalDateTime
+    - f1Modele : double
+    - f1Baseline : double
+    - accuracy : double
+    - nbTrain : int
+    - nbTest : int
+    - cheminFichier : String
+    - actif : boolean
+  }
+
+  enum Role {
+    ADMIN
+    AGENT
+    CLIENT
+  }
+  enum Carburant {
+    ESSENCE
+    DIESEL
+    HYBRIDE
+    ELECTRIQUE
+  }
+  enum BoiteVitesse {
+    MANUELLE
+    AUTOMATIQUE
+  }
+  enum StatutVehicule {
+    DISPONIBLE
+    LOUE
+    EN_MAINTENANCE
+  }
+  enum StatutReservation {
+    CONFIRMEE
+    ANNULEE
+    CONVERTIE
+  }
+  enum StatutLocation {
+    EN_COURS
+    TERMINEE
+  }
+}
+
+' Héritage : stratégie JOINED (une table par classe)
+Utilisateur <|-- Client
+Utilisateur <|-- Agent
+Utilisateur <|-- Administrateur
+
+' Associations (deviennent @ManyToOne / @OneToMany / @ManyToMany / @OneToOne)
+Categorie "1" -- "0..*" Vehicule : classe >
+Vehicule "1" -- "0..*" Maintenance : historique >
+Client "1" -- "0..*" Reservation : effectue >
+Reservation "0..*" -- "1" Vehicule : concerne >
+Reservation "0..*" -- "0..*" Equipement : options >
+Reservation "1" -- "0..1" Location : devient >
+Agent "1" -- "0..*" Location : gère >
+Location "1" -- "0..1" Facture : génère >
+
+note bottom of Equipement
+  @ManyToMany → table de jointure
+  reservation_equipement
+end note
+
+note right of Parametres
+  Une seule ligne :
+  TVA et taux de pénalité
+  modifiables par l'admin
+end note
+
+@enduml

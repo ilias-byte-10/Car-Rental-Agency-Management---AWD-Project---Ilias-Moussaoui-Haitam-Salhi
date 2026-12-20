@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<!--
+  Connexion MySQL 8 + liste des 13 entités.
+  Identifiants : à adapter à ta machine, ou à surcharger sans recompiler :
+      -Ddb.url=jdbc:mysql://localhost:3306/car_rental -Ddb.user=root -Ddb.password=secret
+  (dans IntelliJ : Run › Edit Configurations › Tomcat › VM options).
+-->
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/car_rental?useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+        <!-- En démo : validate, pour que le mapping colle à sql/schema.sql (aucune table n'est modifiée). -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+        <property name="hibernate.current_session_context_class">thread</property>
+        <property name="hibernate.physical_naming_strategy">ma.uir.awd.util.SnakeCaseNamingStrategy</property>
+
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.jdbc.batch_size">50</property>
+        <property name="hibernate.order_inserts">true</property>
+
+        <mapping class="ma.uir.awd.model.Utilisateur"/>
+        <mapping class="ma.uir.awd.model.Client"/>
+        <mapping class="ma.uir.awd.model.Agent"/>
+        <mapping class="ma.uir.awd.model.Administrateur"/>
+        <mapping class="ma.uir.awd.model.Categorie"/>
+        <mapping class="ma.uir.awd.model.Vehicule"/>
+        <mapping class="ma.uir.awd.model.Maintenance"/>
+        <mapping class="ma.uir.awd.model.Equipement"/>
+        <mapping class="ma.uir.awd.model.Reservation"/>
+        <mapping class="ma.uir.awd.model.Location"/>
+        <mapping class="ma.uir.awd.model.Facture"/>
+        <mapping class="ma.uir.awd.model.Parametres"/>
+        <mapping class="ma.uir.awd.model.ModeleML"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,126 @@
+@startuml dao
+' Couche DAO — package ma.uir.awd.dao (+ ma.uir.awd.dao.impl)
+title Diagramme de classes — couche DAO (ma.uir.awd.dao)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+left to right direction
+
+package "ma.uir.awd.dao" {
+  interface "IGenericDao<T, ID>" as IGenericDao {
+    + save(entite : T) : T
+    + update(entite : T) : T
+    + delete(entite : T) : void
+    + findById(id : ID) : T
+    + findAll() : List<T>
+  }
+  interface IUtilisateurDao {
+    + findByEmail(email : String) : Utilisateur
+  }
+  interface ICategorieDao
+  interface IVehiculeDao {
+    + rechercher(c : CritereRecherche) : List<Vehicule>
+    + findDisponibles(debut : LocalDate, fin : LocalDate) : List<Vehicule>
+  }
+  interface IMaintenanceDao {
+    + findByVehicule(vehiculeId : Long) : List<Maintenance>
+    + findEnCours(vehiculeId : Long) : Maintenance
+  }
+  interface IEquipementDao {
+    + findByIds(ids : List<Long>) : List<Equipement>
+  }
+  interface IReservationDao {
+    + countConflits(vehiculeId : Long, debut : LocalDate, fin : LocalDate) : long
+    + findByClient(clientId : Long) : List<Reservation>
+  }
+  interface ILocationDao {
+    + findByAgent(agentId : Long) : List<Location>
+    + findEnCours() : List<Location>
+    + findTerminees() : List<Location>
+  }
+  interface IFactureDao {
+    + findByClient(clientId : Long) : List<Facture>
+    + caParMois(annee : int) : Map<Integer, BigDecimal>
+    + caParCategorie(annee : int) : Map<String, BigDecimal>
+  }
+  interface IParametresDao {
+    + getParametres() : Parametres
+  }
+  interface IModeleMLDao {
+    + findActif() : ModeleML
+    + findHistorique() : List<ModeleML>
+  }
+}
+
+package "ma.uir.awd.dao.impl" {
+  abstract class "GenericDaoImpl<T, ID>" as GenericDaoImpl {
+    # entityClass : Class<T>
+    # session() : Session
+    + save(entite : T) : T
+    + update(entite : T) : T
+    + delete(entite : T) : void
+    + findById(id : ID) : T
+    + findAll() : List<T>
+  }
+  class UtilisateurDaoImpl
+  class CategorieDaoImpl
+  class VehiculeDaoImpl
+  class MaintenanceDaoImpl
+  class EquipementDaoImpl
+  class ReservationDaoImpl
+  class LocationDaoImpl
+  class FactureDaoImpl
+  class ParametresDaoImpl
+  class ModeleMLDaoImpl
+}
+
+package "ma.uir.awd.util" {
+  class HibernateUtil {
+    - {static} sessionFactory : SessionFactory
+    + {static} getSessionFactory() : SessionFactory
+  }
+}
+
+IGenericDao <|.. GenericDaoImpl
+GenericDaoImpl ..> HibernateUtil : utilise
+
+IGenericDao <|-- IUtilisateurDao
+IGenericDao <|-- ICategorieDao
+IGenericDao <|-- IVehiculeDao
+IGenericDao <|-- IMaintenanceDao
+IGenericDao <|-- IEquipementDao
+IGenericDao <|-- IReservationDao
+IGenericDao <|-- ILocationDao
+IGenericDao <|-- IFactureDao
+IGenericDao <|-- IParametresDao
+IGenericDao <|-- IModeleMLDao
+
+GenericDaoImpl <|-- UtilisateurDaoImpl
+GenericDaoImpl <|-- CategorieDaoImpl
+GenericDaoImpl <|-- VehiculeDaoImpl
+GenericDaoImpl <|-- MaintenanceDaoImpl
+GenericDaoImpl <|-- EquipementDaoImpl
+GenericDaoImpl <|-- ReservationDaoImpl
+GenericDaoImpl <|-- LocationDaoImpl
+GenericDaoImpl <|-- FactureDaoImpl
+GenericDaoImpl <|-- ParametresDaoImpl
+GenericDaoImpl <|-- ModeleMLDaoImpl
+
+IUtilisateurDao <|.. UtilisateurDaoImpl
+ICategorieDao <|.. CategorieDaoImpl
+IVehiculeDao <|.. VehiculeDaoImpl
+IMaintenanceDao <|.. MaintenanceDaoImpl
+IEquipementDao <|.. EquipementDaoImpl
+IReservationDao <|.. ReservationDaoImpl
+ILocationDao <|.. LocationDaoImpl
+IFactureDao <|.. FactureDaoImpl
+IParametresDao <|.. ParametresDaoImpl
+IModeleMLDao <|.. ModeleMLDaoImpl
+
+note right of IReservationDao
+  countConflits : HQL paramétré
+  r.dateDebut <= :fin
+  and r.dateFin >= :debut
+  and r.statut in (CONFIRMEE, CONVERTIE)
+end note
+
+@enduml

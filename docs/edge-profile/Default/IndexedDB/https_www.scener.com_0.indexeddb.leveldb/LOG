@@ -1,0 +1,6 @@
+2026/12/20-22:48:00.671 2478 Creating DB C:\Users\ilias\Downloads\car-rental-projet\car-rental\docs\edge-profile\Default\IndexedDB\https_www.scener.com_0.indexeddb.leveldb since it was missing.
+2026/12/20-22:48:00.703 2478 Delete type=3 #1
+2026/12/20-22:48:00.802 739c Level-0 table #5: started
+2026/12/20-22:48:00.807 739c Level-0 table #5: 1293 bytes OK
+2026/12/20-22:48:00.817 739c Delete type=0 #3
+2026/12/20-22:48:00.819 2478 Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)
